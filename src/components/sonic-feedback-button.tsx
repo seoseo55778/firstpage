@@ -3,7 +3,6 @@
 import { site } from "@/content/site";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -72,21 +71,53 @@ export function SonicFeedbackButton() {
         aria-expanded={open}
         aria-controls="sonic-feedback"
         onClick={() => setOpen((value) => !value)}
-        className={`fixed z-[80] h-16 w-16 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-[72px] sm:w-[72px] ${open ? "max-sm:hidden" : ""}`}
+        className={`sonic-feedback-button fixed z-[80] h-16 w-16 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:h-[72px] sm:w-[72px] ${open ? "max-sm:hidden" : ""}`}
         style={{
           right: 24,
           bottom: "calc(5.75rem + env(safe-area-inset-bottom))",
         }}
       >
-        <span className="absolute inset-1 rounded-full bg-white shadow-[0_12px_28px_rgba(17,17,17,0.16)]" aria-hidden />
-        <Image
-          src="/sonic-full.webp"
-          alt=""
-          width={694}
-          height={934}
-          className="absolute -top-2 left-1/2 h-[68px] w-auto -translate-x-1/2 sm:-top-2.5 sm:h-[76px]"
-        />
+        <span className="sonic-face-crop" aria-hidden="true">
+          {/* Crop of /sonic-full.webp (694×934): square 420px from (137, 0) — ears through the upper muzzle, jacket excluded. */}
+          <img src="/sonic-full.webp" alt="" className="sonic-face-image" />
+        </span>
       </button>
+      <style>{`
+        .sonic-face-crop {
+          position: relative;
+          display: block;
+          width: 100%;
+          height: 100%;
+          overflow: hidden;
+          border-radius: 9999px;
+          background: #ffffff;
+          box-shadow: 0 0 0 1.5px #1a6b45, 0 10px 24px rgba(17, 17, 17, 0.16);
+        }
+        .sonic-face-image {
+          position: absolute;
+          width: 165.2%;
+          height: auto;
+          max-width: none;
+          left: -32.6%;
+          top: 0;
+          filter: brightness(1.12) saturate(1.15) contrast(1.04);
+          transform-origin: 50% 22.5%;
+          transition: transform 200ms ease;
+        }
+        .sonic-feedback-button:hover .sonic-face-image,
+        .sonic-feedback-button:focus-visible .sonic-face-image {
+          transform: scale(1.03);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .sonic-face-image {
+            transition: none;
+          }
+          .sonic-feedback-button:hover .sonic-face-image,
+          .sonic-feedback-button:focus-visible .sonic-face-image {
+            transform: none;
+          }
+        }
+      `}</style>
       <AnimatePresence>
         {open ? (
           <motion.div
