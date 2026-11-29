@@ -130,9 +130,25 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </PageHero>
       )}
 
+      <section className="px-4 pb-4 sm:px-8">
+        <div
+          className={`mx-auto max-w-[1200px] rounded-[var(--radius)] px-7 py-8 sm:px-10 ${
+            service.slug === "audit"
+              ? "bg-yellow text-ink"
+              : service.slug === "geo"
+                ? "bg-blue text-white"
+                : "bg-accent text-white"
+          }`}
+        >
+          <p className="text-sm opacity-75">Стартовая вилка · {service.term}</p>
+          <p className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">от {service.price}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed opacity-80">{service.proof}</p>
+        </div>
+      </section>
+
       <section className="px-4 py-8 sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-4 lg:grid-cols-2">
-          <article className="rounded-[28px] border border-line bg-white p-7 sm:p-10">
+          <article className="rounded-[var(--radius)] border border-line bg-surface p-7 sm:p-10">
             <h2 className="font-display text-3xl tracking-tight text-ink">Кому подходит</h2>
             <ul className="mt-6 space-y-3">
               {service.forWhom.map((item) => (
@@ -143,8 +159,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               ))}
             </ul>
           </article>
-          <article className="rounded-[28px] border border-line bg-white p-7 sm:p-10">
-            <h2 className="font-display text-3xl tracking-tight text-ink">Когда лучше не брать</h2>
+          <article className="rounded-[var(--radius)] bg-yellow p-7 text-ink sm:p-10">
+            <h2 className="font-display text-3xl tracking-tight">Когда этот формат не подойдёт</h2>
             <ul className="mt-6 space-y-3">
               {service.notFor.map((item) => (
                 <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-[#3a3a36]">

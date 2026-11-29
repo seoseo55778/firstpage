@@ -1,6 +1,5 @@
 "use client";
 
-import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { useMemo, useState } from "react";
 
@@ -16,6 +15,7 @@ export function BriefForm() {
   const [url, setUrl] = useState("");
   const [format, setFormat] = useState("unsure");
   const [note, setNote] = useState("");
+  const [error, setError] = useState("");
 
   const message = useMemo(() => {
     const formatLabel = formats.find((item) => item.value === format)?.label ?? format;
@@ -37,6 +37,11 @@ export function BriefForm() {
       className="rounded-[28px] border border-line bg-white p-6 sm:p-8"
       onSubmit={(event) => {
         event.preventDefault();
+        if (!name.trim()) {
+          setError("Напишите, как к вам обращаться.");
+          return;
+        }
+        setError("");
         window.open(telegramHref, "_blank", "noopener,noreferrer");
       }}
     >
@@ -46,8 +51,9 @@ export function BriefForm() {
           <input
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-line bg-white px-4 text-ink outline-none transition focus:border-ink"
+            className="mt-2 h-12 w-full rounded-2xl border border-line bg-white px-4 text-ink outline-none transition focus:border-accent aria-[invalid=true]:border-red-700"
             autoComplete="name"
+            aria-invalid={error ? true : undefined}
           />
         </label>
         <label className="block">
@@ -56,7 +62,7 @@ export function BriefForm() {
             value={url}
             onChange={(event) => setUrl(event.target.value)}
             placeholder="https://"
-            className="mt-2 h-12 w-full rounded-2xl border border-line bg-white px-4 text-ink outline-none transition focus:border-ink"
+            className="mt-2 h-12 w-full rounded-2xl border border-line bg-white px-4 text-ink outline-none transition focus:border-accent"
             inputMode="url"
           />
         </label>
@@ -65,7 +71,7 @@ export function BriefForm() {
           <select
             value={format}
             onChange={(event) => setFormat(event.target.value)}
-            className="mt-2 h-12 w-full rounded-2xl border border-line bg-white px-4 text-ink outline-none transition focus:border-ink"
+            className="mt-2 h-12 w-full rounded-2xl border border-line bg-white px-4 text-ink outline-none transition focus:border-accent"
           >
             {formats.map((item) => (
               <option key={item.value} value={item.value}>
@@ -80,19 +86,23 @@ export function BriefForm() {
             value={note}
             onChange={(event) => setNote(event.target.value)}
             rows={5}
-            className="mt-2 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-ink outline-none transition focus:border-ink"
+            className="mt-2 w-full resize-y rounded-2xl border border-line bg-white px-4 py-3 text-ink outline-none transition focus:border-accent"
           />
         </label>
       </div>
+      {error ? (
+        <p className="mt-4 text-sm text-red-700" role="alert">
+          {error}
+        </p>
+      ) : null}
       <button
         type="submit"
-        className="tg-btn mt-6 inline-flex h-14 items-center justify-center rounded-full px-8 text-base font-medium"
+        className="tg-btn mt-6 inline-flex h-14 w-full items-center justify-center rounded-full px-8 text-base font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
       >
-        Открыть в Telegram
+        Отправить в Telegram
       </button>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-        Сообщение откроется в Telegram, на сайте оно не сохраняется. Форматы:{" "}
-        {services.map((item) => item.menuTitle).join(", ")}.
+        Форма собирает сообщение и открывает Telegram. Заявка не сохраняется на сайте.
       </p>
     </form>
   );

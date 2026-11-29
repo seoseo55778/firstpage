@@ -1,8 +1,8 @@
+import { CaseCard } from "@/components/case-card";
 import { PageHero } from "@/components/page-hero";
 import { TalkCta } from "@/components/talk-cta";
 import { cases } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
-import Link from "next/link";
 
 export const metadata = pageMeta({
   title: "Кейсы",
@@ -12,35 +12,29 @@ export const metadata = pageMeta({
 });
 
 export default function CasesPage() {
+  const [featured, ...rest] = cases;
+
   return (
     <>
       <PageHero
         crumbs={[{ href: "/", label: "Главная" }, { label: "Кейсы" }]}
         title="Проекты, где я вёл SEO"
-        lead="В карточке — моя зона: аудит, семантика, структура, ТЗ и контроль внедрения. Если проект шёл через агентство, здесь не расписан весь штат, только работа, которую делал я."
+        lead="В карточке — моя зона: аудит, семантика, структура, ТЗ и контроль внедрения. Если проект шёл через агентство, здесь только работа, которую делал я."
       />
-      <section className="px-4 pb-20 sm:px-8">
-        <div className="mx-auto grid max-w-[1200px] gap-4 md:grid-cols-2">
-          {cases.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/cases/${item.slug}`}
-              className="flex h-full flex-col rounded-[28px] border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-ink sm:p-8"
-            >
-              <p className="text-sm text-muted">
-                {item.number} · {item.niche}
-              </p>
-              <h2 className="mt-4 font-display text-3xl leading-tight tracking-tight text-ink">{item.title}</h2>
-              <p className="mt-4 text-[15px] leading-relaxed text-muted">{item.summary}</p>
-              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-                {item.results.map((result) => (
-                  <p key={result.label}>
-                    <span className="block font-display text-2xl text-ink">{result.value}</span>
-                    <span className="text-sm text-muted">{result.label}</span>
-                  </p>
-                ))}
-              </div>
-            </Link>
+      <section className="px-4 pb-8 sm:px-8">
+        <div className="mx-auto grid max-w-[1200px] items-start gap-4 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <CaseCard item={featured} featured />
+          </div>
+          <div className="grid gap-4 lg:col-span-5">
+            {rest.slice(0, 2).map((item) => (
+              <CaseCard key={item.slug} item={item} />
+            ))}
+          </div>
+          {rest.slice(2).map((item) => (
+            <div key={item.slug} className="lg:col-span-4">
+              <CaseCard item={item} />
+            </div>
           ))}
         </div>
       </section>

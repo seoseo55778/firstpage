@@ -1,10 +1,10 @@
+import { CaseCard } from "@/components/case-card";
 import { PageHero } from "@/components/page-hero";
 import { TalkCta } from "@/components/talk-cta";
 import { cases } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 type Params = { slug: string };
@@ -43,33 +43,45 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           { label: item.title },
         ]}
         title={item.title}
-        lead={item.problem}
-      >
-        <div className="flex flex-wrap gap-6">
-          {item.results.map((result) => (
-            <p key={result.label}>
-              <span className="block font-display text-4xl text-ink">{result.value}</span>
-              <span className="text-sm text-muted">{result.label}</span>
-            </p>
-          ))}
-        </div>
-      </PageHero>
+        lead={item.summary}
+      />
       <section className="px-4 py-8 sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <h2 className="font-display text-3xl text-ink">Что делал</h2>
+            <h2 className="font-display text-3xl text-ink">Задача бизнеса</h2>
+            <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#3d453f]">{item.problem}</p>
+            <h2 className="mt-10 font-display text-3xl text-ink">Контекст</h2>
+            <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted">
+              {[item.niche, item.engine, item.cms, item.period, item.region].filter(Boolean).join(" · ")}
+            </p>
+            <h2 className="mt-10 font-display text-3xl text-ink">Измеримые результаты</h2>
+            <div className="mt-5 flex flex-wrap gap-6">
+              {item.results.map((result) => (
+                <p key={result.label}>
+                  <span className="block font-display text-4xl text-accent">{result.value}</span>
+                  <span className="text-sm text-muted">{result.label}</span>
+                </p>
+              ))}
+            </div>
+            <h2 className="mt-10 font-display text-3xl text-ink">Что именно делал</h2>
+            <p className="mt-3 text-sm text-muted">Ниже только моя зона. Цифры выше — результат проекта целиком.</p>
             <ul className="mt-6 space-y-4">
               {item.work.map((line) => (
                 <li key={line} className="flex gap-3 text-[15px] leading-relaxed text-[#3a3a36]">
-                  <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
+                  <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                   {line}
                 </li>
               ))}
             </ul>
-            {item.note ? <p className="mt-8 text-[15px] leading-relaxed text-muted">{item.note}</p> : null}
+            {item.note ? (
+              <>
+                <h2 className="mt-10 font-display text-3xl text-ink">Вывод</h2>
+                <p className="mt-4 text-[15px] leading-relaxed text-muted">{item.note}</p>
+              </>
+            ) : null}
           </div>
-          <aside className="h-fit rounded-[28px] border border-line bg-white p-7">
-            <h2 className="font-display text-2xl text-ink">Условия</h2>
+          <aside className="h-fit rounded-[var(--radius)] border border-line bg-surface p-7">
+            <h2 className="font-display text-2xl text-ink">Ограничения и условия</h2>
             <dl className="mt-5 space-y-4 text-sm">
               {item.engine ? (
                 <div>
@@ -117,12 +129,10 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
       </section>
       <section className="px-4 py-10 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-3xl text-ink">Другие проекты</h2>
-          <div className="mt-6 flex flex-col gap-3">
+          <h2 className="font-display text-3xl text-ink">Похожие проекты</h2>
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
             {more.map((entry) => (
-              <Link key={entry.slug} href={`/cases/${entry.slug}`} className="text-lg text-ink underline decoration-[#c5d9cc] underline-offset-4">
-                {entry.title}
-              </Link>
+              <CaseCard key={entry.slug} item={entry} />
             ))}
           </div>
         </div>
