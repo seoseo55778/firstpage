@@ -132,12 +132,8 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       <section className="px-4 pb-4 sm:px-8">
         <div
-          className={`mx-auto max-w-[1200px] rounded-[var(--radius)] px-7 py-8 sm:px-10 ${
-            service.slug === "audit"
-              ? "bg-yellow text-ink"
-              : service.slug === "geo"
-                ? "bg-blue text-white"
-                : "bg-accent text-white"
+          className={`mx-auto max-w-[1200px] rounded-[var(--radius)] border px-7 py-8 sm:px-10 ${
+            service.slug === "seo" ? "border-accent bg-accent text-white" : "border-line bg-white text-ink"
           }`}
         >
           <p className="text-sm opacity-75">Стартовая вилка · {service.term}</p>
@@ -159,7 +155,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               ))}
             </ul>
           </article>
-          <article className="rounded-[var(--radius)] bg-yellow p-7 text-ink sm:p-10">
+          <article className="rounded-[var(--radius)] border border-line bg-white p-7 text-ink sm:p-10">
             <h2 className="font-display text-3xl tracking-tight">Когда этот формат не подойдёт</h2>
             <ul className="mt-6 space-y-3">
               {service.notFor.map((item) => (

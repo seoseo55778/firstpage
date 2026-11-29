@@ -42,7 +42,7 @@ export default function ApproachPage() {
               ))}
             </ul>
           </article>
-          <article className="rounded-[var(--radius)] bg-yellow p-7 text-ink sm:p-10">
+          <article className="rounded-[var(--radius)] border border-line bg-white p-7 text-ink sm:p-10">
             <h2 className="font-display text-3xl tracking-tight">Что считается отдельно</h2>
             <ul className="mt-6 space-y-3 text-[15px] leading-relaxed">
               {extra.map((item) => (

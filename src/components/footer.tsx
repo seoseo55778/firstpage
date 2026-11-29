@@ -17,7 +17,7 @@ export function Footer() {
           <ul className="mt-3 space-y-2 text-sm">
             {services.map((item) => (
               <li key={item.slug}>
-                <Link href={`/services/${item.slug}`} className="underline decoration-transparent underline-offset-4 transition hover:decoration-yellow">
+                <Link href={`/services/${item.slug}`} className="underline decoration-transparent underline-offset-4 transition hover:decoration-white">
                   {item.menuTitle}
                 </Link>
               </li>
@@ -28,22 +28,22 @@ export function Footer() {
           <p className="site-footer__muted text-sm">Сайт</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <Link href="/cases" className="underline decoration-transparent underline-offset-4 transition hover:decoration-yellow">
+              <Link href="/cases" className="underline decoration-transparent underline-offset-4 transition hover:decoration-white">
                 Кейсы
               </Link>
             </li>
             <li>
-              <Link href="/blog" className="underline decoration-transparent underline-offset-4 transition hover:decoration-yellow">
+              <Link href="/blog" className="underline decoration-transparent underline-offset-4 transition hover:decoration-white">
                 Блог
               </Link>
             </li>
             <li>
-              <Link href="/approach" className="underline decoration-transparent underline-offset-4 transition hover:decoration-yellow">
+              <Link href="/approach" className="underline decoration-transparent underline-offset-4 transition hover:decoration-white">
                 Подход
               </Link>
             </li>
             <li>
-              <Link href="/brief" className="underline decoration-transparent underline-offset-4 transition hover:decoration-yellow">
+              <Link href="/brief" className="underline decoration-transparent underline-offset-4 transition hover:decoration-white">
                 Бриф
               </Link>
             </li>
@@ -55,7 +55,7 @@ export function Footer() {
             href={site.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex text-sm underline decoration-yellow underline-offset-4"
+            className="mt-3 inline-flex text-sm underline decoration-white/70 underline-offset-4"
           >
             {site.telegramHandle}
           </a>

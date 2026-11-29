@@ -42,6 +42,101 @@ export const projectSphereRows = [
   projectSpheres.slice(4, 8),
 ] as const;
 
+export type ProjectDirection = {
+  id: string;
+  label: string;
+  description: string;
+  metrics: readonly string[];
+  href: string | null;
+  work: string | null;
+  accent: string;
+  accentInk: string;
+};
+
+/** Реальные кейсы привязаны по сфере. Где публичного кейса нет — без цифр и без ссылки. */
+export const projectDirections: readonly ProjectDirection[] = [
+  {
+    id: "industrial",
+    label: "Промышленность",
+    description: "SEO-структура и запуск поиска для сайта завода литейной продукции.",
+    metrics: ["2190 переходов из поиска", "ТОП-3 по приоритетным фразам"],
+    href: "/cases/foundry",
+    work: "Собрал семантическое ядро, структуру каталога и техническую подготовку нового сайта.",
+    accent: "#1a6b45",
+    accentInk: "#ffffff",
+  },
+  {
+    id: "construction",
+    label: "Строительство",
+    description: "Структура, тексты и скорость для сайта по натяжным потолкам.",
+    metrics: ["×4+ трафик за 2 года", "+140% заявки из поиска"],
+    href: "/cases/ceilings",
+    work: "Подготовил структуру и контент для 26 новых страниц и убрал переоптимизированные тексты.",
+    accent: "#1a6b45",
+    accentInk: "#ffffff",
+  },
+  {
+    id: "ecommerce",
+    label: "Интернет-магазины",
+    description: "Масштабирование каталога и SEO-фильтр для магазина оборудования.",
+    metrics: ["×8 органический трафик", "800 переходов в неделю"],
+    href: "/cases/paint",
+    work: "Спроектировал умный SEO-фильтр и посадочные под низко- и среднечастотные запросы.",
+    accent: "#e6b325",
+    accentInk: "#111111",
+  },
+  {
+    id: "telecom",
+    label: "Телеком",
+    description: "Расширение каталога B2B-дилера и рост органического спроса.",
+    metrics: ["×3,8 органический трафик", "+170% оформленных заявок"],
+    href: "/cases/telecom",
+    work: "Пересобрал ядро и закрыл пробелы каталога: около 30 категорий стали отдельными посадочными.",
+    accent: "#2457c5",
+    accentInk: "#ffffff",
+  },
+  {
+    id: "auto",
+    label: "Автобизнес",
+    description: "Работал с проектами в этой сфере.",
+    metrics: [],
+    href: null,
+    work: null,
+    accent: "#1a6b45",
+    accentInk: "#ffffff",
+  },
+  {
+    id: "finance",
+    label: "Финансы",
+    description: "Работал с проектами в этой сфере.",
+    metrics: [],
+    href: null,
+    work: null,
+    accent: "#1a6b45",
+    accentInk: "#ffffff",
+  },
+  {
+    id: "hotels",
+    label: "Гостиницы",
+    description: "Работал с проектами в этой сфере.",
+    metrics: [],
+    href: null,
+    work: null,
+    accent: "#1a6b45",
+    accentInk: "#ffffff",
+  },
+  {
+    id: "legal",
+    label: "Правовые сервисы",
+    description: "Информационный блог, связанный с коммерческими услугами.",
+    metrics: ["×5 трафик за 4 месяца", "4215 переходов из поиска"],
+    href: "/cases/legal",
+    work: "Собрал семантику блога и связал статьи с коммерческими страницами услуг.",
+    accent: "#5b3fa8",
+    accentInk: "#ffffff",
+  },
+];
+
 export const competencies = [
   {
     n: "01",

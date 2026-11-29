@@ -1,11 +1,12 @@
 import { CaseCard } from "@/components/case-card";
 import { Faq } from "@/components/faq";
+import { ProjectDirections } from "@/components/project-directions";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { TalkCta } from "@/components/talk-cta";
 import { postsByDate } from "@/content/posts";
 import { services } from "@/content/services";
-import { cases, projectSpheres, site, stages } from "@/content/site";
+import { cases, site, stages } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,13 +16,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { url: "/" },
 };
-
-const proof = [
-  { value: "×3,8", label: "трафик дилера оборудования", tone: "bg-accent text-white" },
-  { value: "+170%", label: "заявки на том же проекте", tone: "bg-yellow text-ink" },
-  { value: "×8", label: "трафик магазина оборудования", tone: "bg-surface text-ink" },
-  { value: "×5", label: "трафик юрблога за 4 месяца", tone: "bg-blue text-white" },
-];
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? site.url;
 
@@ -68,8 +62,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative">
-            <div className="absolute -left-3 top-8 hidden h-40 w-40 rounded-full bg-yellow sm:block" aria-hidden />
-            <div className="relative overflow-hidden rounded-[var(--radius)] bg-accent p-3 sm:ml-8 sm:p-4">
+            <div className="relative overflow-hidden rounded-[var(--radius)] border border-line bg-white p-3 sm:ml-8 sm:p-4">
               <Image
                 src="/gordei.webp"
                 alt={`${site.name}, SEO-специалист`}
@@ -86,33 +79,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-4 pb-8 sm:px-8" aria-label="Результаты из кейсов">
-        <div className="mx-auto grid max-w-[1200px] gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {proof.map((item, index) => (
-            <article key={item.label} className={`rounded-[var(--radius)] p-6 ${item.tone} ${index === 0 ? "sm:py-10" : ""}`}>
-              <p className="font-display text-4xl tracking-tight sm:text-5xl">{item.value}</p>
-              <p className="mt-2 text-sm leading-snug opacity-80">{item.label}</p>
-            </article>
-          ))}
+      <section className="px-4 pb-4 sm:px-8" aria-label="Результаты из кейсов">
+        <div className="mx-auto grid max-w-[1200px] items-end gap-8 rounded-[var(--radius)] border border-line bg-white px-6 py-8 sm:px-10 sm:py-10 lg:grid-cols-[1.35fr_0.65fr]">
+          <div>
+            <p className="font-display text-6xl tracking-tight text-accent sm:text-7xl">×3,8</p>
+            <p className="mt-3 max-w-sm text-base leading-snug text-ink">Органический трафик дилера оборудования</p>
+            <Link href="/cases/telecom" className="mt-4 inline-flex text-sm font-medium text-accent underline underline-offset-4">
+              Смотреть кейс
+            </Link>
+          </div>
+          <div className="grid gap-6 border-t border-line pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div>
+              <p className="font-display text-4xl tracking-tight text-ink">+170%</p>
+              <p className="mt-2 text-sm leading-snug text-muted">Оформленные заявки на том же проекте</p>
+            </div>
+            <div>
+              <p className="font-display text-4xl tracking-tight text-ink">×8</p>
+              <p className="mt-2 text-sm leading-snug text-muted">Органический трафик магазина оборудования</p>
+              <Link href="/cases/paint" className="mt-3 inline-flex text-sm font-medium text-accent underline underline-offset-4">
+                Смотреть кейс
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="spheres" className="px-4 py-16 sm:px-8">
-        <div className="mx-auto max-w-[1200px] rounded-[var(--radius)] bg-accent px-6 py-10 text-white sm:px-10 sm:py-12">
-          <SectionHeading
-            light
-            title="Где уже вёл поиск"
-            lead="Проекты, где важны сложный спрос, понятная структура и рост из органики."
-          />
-          <ul className="mt-8 flex flex-wrap gap-2">
-            {projectSpheres.map((sphere) => (
-              <li key={sphere.name} className="rounded-full bg-white/10 px-4 py-2 text-sm">
-                {sphere.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <ProjectDirections />
 
       <section id="skills" className="px-4 py-8 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
@@ -121,25 +113,17 @@ export default function Home() {
             lead="Это этапы одного ведения, а не отдельные продукты. Каждая карточка открывает формат SEO."
           />
           <div className="mt-8 grid gap-3 md:grid-cols-6">
-            {stages.map((stage, index) => {
-              const tone =
-                index === 0
-                  ? "bg-accent text-white"
-                  : index === stages.length - 1
-                    ? "bg-yellow text-ink"
-                    : "border border-line bg-surface text-ink";
-              return (
-                <Link
-                  key={stage.n}
-                  href="/services/seo"
-                  className={`rounded-[var(--radius)] p-6 transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${index < 2 ? "md:col-span-3" : "md:col-span-2"} ${tone}`}
-                >
-                  <p className={`font-display text-sm ${index === 0 ? "text-yellow" : "text-accent"}`}>{stage.n}</p>
-                  <h3 className="mt-3 font-display text-2xl tracking-tight">{stage.title}</h3>
-                  <p className={`mt-3 text-sm leading-relaxed ${index === 0 ? "text-white/80" : index === stages.length - 1 ? "text-ink/80" : "text-muted"}`}>{stage.text}</p>
-                </Link>
-              );
-            })}
+            {stages.map((stage, index) => (
+              <Link
+                key={stage.n}
+                href="/services/seo"
+                className={`rounded-[var(--radius)] border border-line bg-white p-6 transition hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${index < 2 ? "md:col-span-3" : "md:col-span-2"}`}
+              >
+                <p className="font-display text-sm text-accent">{stage.n}</p>
+                <h3 className="mt-3 font-display text-2xl tracking-tight text-ink">{stage.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{stage.text}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

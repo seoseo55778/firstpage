@@ -33,7 +33,7 @@ export function CaseCard({
           </p>
         ))}
       </div>
-      <span className={cn("mt-6 text-sm font-medium", featured ? "text-yellow" : "text-accent")}>
+      <span className={cn("mt-6 text-sm font-medium", featured ? "text-white" : "text-accent")}>
         Открыть кейс
       </span>
     </Link>

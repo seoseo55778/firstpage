@@ -31,7 +31,7 @@ export default function BriefPage() {
             <ol className="mt-5 space-y-4 text-[15px] leading-relaxed text-white/80">
               {after.map((item, index) => (
                 <li key={item} className="grid grid-cols-[auto_1fr] gap-3">
-                  <span className="font-display text-yellow">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-white">{String(index + 1).padStart(2, "0")}</span>
                   {item}
                 </li>
               ))}

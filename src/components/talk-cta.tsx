@@ -16,7 +16,7 @@ export function TalkCta({
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/brief"
-            className="inline-flex h-14 items-center justify-center rounded-full bg-yellow px-8 text-base font-medium text-ink transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex h-14 items-center justify-center rounded-full bg-white px-8 text-base font-medium text-ink transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Отправить бриф
           </Link>
