@@ -342,10 +342,10 @@ export function Cases() {
       <div className="mx-auto max-w-[1200px]">
         <div className="mb-12 sm:mb-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-display text-4xl leading-[0.95] tracking-tight text-ink sm:text-5xl">
+            <h2 className="font-display text-4xl leading-[0.95] tracking-tight text-white sm:text-5xl">
               Кейсы
             </h2>
-            <Link href="/cases" className="text-sm font-medium text-ink underline decoration-[#c5d9cc] underline-offset-4">
+            <Link href="/cases" className="text-sm font-medium text-white underline decoration-accent-soft underline-offset-4">
               Все проекты
             </Link>
           </div>

@@ -71,7 +71,7 @@ export default function Home() {
               </a>
               <Link
                 href="/services"
-                className="inline-flex h-14 min-w-[210px] items-center justify-center rounded-full border border-line px-10 text-base text-ink transition hover:border-ink"
+                className="inline-flex h-14 min-w-[210px] items-center justify-center rounded-full border-2 border-ink px-10 text-base text-ink transition hover:bg-ink hover:text-white"
               >
                 Смотреть услуги
               </Link>
@@ -93,9 +93,9 @@ export default function Home() {
                   className="h-auto w-full object-cover object-[center_18%]"
                 />
               </div>
-              <div className="absolute -bottom-5 left-1/2 z-[1] w-[82%] -translate-x-1/2 rounded-2xl border border-line bg-white/92 px-5 py-4 shadow-[0_18px_42px_rgba(34,34,34,0.10)] backdrop-blur">
-                <p className="text-sm font-semibold text-ink">Личная практика</p>
-                <p className="mt-1 text-xs text-muted">
+              <div className="absolute -bottom-5 left-1/2 z-[1] w-[82%] -translate-x-1/2 rounded-2xl bg-accent-hover px-5 py-4 shadow-[0_18px_42px_rgba(0,0,0,0.28)]">
+                <p className="text-sm font-semibold text-accent-soft">Личная практика</p>
+                <p className="mt-1 text-sm text-white/75">
                   Порядок работ как в агентстве, разговор напрямую со мной
                 </p>
               </div>
@@ -105,11 +105,23 @@ export default function Home() {
       </section>
 
       <section className="proof-band px-4 py-10 sm:px-8 sm:py-12">
-        <div className="mx-auto grid max-w-[1200px] gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {proof.map((item) => (
-            <div key={item.label}>
-              <p className="proof-band__value font-display text-4xl tracking-tight sm:text-5xl">{item.value}</p>
-              <p className="proof-band__label mt-2 text-sm leading-snug">{item.label}</p>
+        <div className="mx-auto grid max-w-[1200px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {proof.map((item, index) => (
+            <div
+              key={item.label}
+              className={index === 0 ? "rounded-[24px] bg-accent-soft p-5 text-ink sm:p-6" : "p-5 sm:p-6"}
+            >
+              <p
+                className={cn(
+                  "font-display text-4xl tracking-tight sm:text-5xl",
+                  index === 0 ? "text-ink" : "proof-band__value",
+                )}
+              >
+                {item.value}
+              </p>
+              <p className={cn("mt-2 text-sm leading-snug", index === 0 ? "text-ink/70" : "proof-band__label")}>
+                {item.label}
+              </p>
             </div>
           ))}
         </div>
@@ -120,7 +132,7 @@ export default function Home() {
       <Cases />
       <ToolsGrid />
 
-      <section id="process" className="bg-[#e7f3eb] px-4 py-24 sm:px-8 sm:py-28">
+      <section id="process" className="px-4 py-24 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-[1200px]">
           <Reveal>
             <h2 className="font-display text-4xl leading-[0.95] tracking-tight text-ink sm:text-5xl">
@@ -133,20 +145,25 @@ export default function Home() {
                 <Reveal key={p.title} delay={i * 0.06}>
                   <article
                     className={cn(
-                      "process-card relative h-full overflow-hidden rounded-[28px] border border-line bg-surface p-7 sm:p-10",
+                      "process-card relative h-full overflow-hidden rounded-[28px] border-2 border-ink bg-surface p-7 sm:p-10",
                       (i === 0 || i === 3) && "process-card--fill",
+                      i === 1 && "process-card--night",
                     )}
                   >
                     <span
                       className={cn(
                         "process-card__num absolute right-6 top-5 font-display text-6xl font-semibold leading-none",
-                        i === 0 || i === 3 ? "text-ink" : "text-accent",
+                        i === 1 ? "text-white" : "text-ink",
                       )}
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="process-card__title font-display text-ink">{p.title}</h3>
-                    <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{p.text}</p>
+                    <h3 className={cn("process-card__title font-display", i === 1 ? "text-white" : "text-ink")}>
+                      {p.title}
+                    </h3>
+                    <p className={cn("mt-4 max-w-md text-[15px] leading-relaxed", i === 1 ? "text-white/70" : "text-muted")}>
+                      {p.text}
+                    </p>
                   </article>
                 </Reveal>
               );
@@ -158,7 +175,7 @@ export default function Home() {
       <Prices />
       <Faq />
 
-      <section className="bg-[#e7f3eb] px-4 py-20 sm:px-8 sm:py-24">
+      <section className="px-4 py-20 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-[1200px]">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-4xl leading-[0.95] tracking-tight text-ink sm:text-5xl">
@@ -175,7 +192,7 @@ export default function Home() {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-[#8fb56a]"
+                  className="flex h-full flex-col rounded-[28px] border-2 border-ink bg-white p-6 transition hover:-translate-y-1 hover:bg-accent-soft"
                 >
                   <p className="text-sm text-muted">{formatDate(post.date)}</p>
                   <h3 className="mt-4 font-display text-2xl leading-tight text-ink">{post.title}</h3>
@@ -189,7 +206,7 @@ export default function Home() {
       <section id="contact" className="px-4 pb-16 sm:px-8">
         <Reveal>
           <div className="contact-panel mx-auto max-w-[1200px] rounded-[32px] px-6 py-16 sm:px-12 sm:py-20">
-            <h2 className="font-display text-4xl tracking-tight text-white sm:text-6xl">
+            <h2 className="font-display text-4xl tracking-tight text-ink sm:text-6xl">
               Связаться со мной
             </h2>
             <p className="contact-panel__lead mt-5 max-w-lg text-lg">
@@ -210,7 +227,7 @@ export default function Home() {
             </a>
               <Link
                 href="/brief"
-                className="inline-flex min-h-16 items-center justify-center rounded-full border border-white/30 px-10 text-lg text-white transition hover:bg-white hover:text-ink sm:min-h-20"
+                className="inline-flex min-h-16 items-center justify-center rounded-full border-2 border-ink px-10 text-lg text-ink transition hover:bg-accent-hover hover:text-white sm:min-h-20"
               >
                 Заполнить бриф
               </Link>

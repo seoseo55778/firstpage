@@ -12,7 +12,7 @@ export function TalkCta({
   return (
     <section className="px-4 pb-20 sm:px-8">
       <div className="contact-panel mx-auto max-w-[1200px] rounded-[32px] px-6 py-14 sm:px-12 sm:py-16">
-        <h2 className="font-display text-4xl tracking-tight text-white sm:text-5xl">{title}</h2>
+        <h2 className="font-display text-4xl tracking-tight text-ink sm:text-5xl">{title}</h2>
         <p className="contact-panel__lead mt-4 max-w-lg text-lg">{text}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <a
@@ -29,7 +29,7 @@ export function TalkCta({
           </a>
           <Link
             href="/brief"
-            className="inline-flex h-14 items-center justify-center rounded-full border border-white/30 px-8 text-base text-white transition hover:bg-white hover:text-ink"
+            className="inline-flex h-14 items-center justify-center rounded-full border-2 border-ink px-8 text-base text-ink transition hover:bg-accent-hover hover:text-white"
           >
             Заполнить бриф
           </Link>

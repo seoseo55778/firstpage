@@ -11,7 +11,7 @@ export function AuditContactForm() {
 
   return (
     <form
-      className="rounded-[28px] border border-line bg-white p-6 shadow-[0_18px_40px_rgba(18,56,44,0.08)] sm:p-8"
+      className="rounded-[28px] border-2 border-ink bg-white p-6 shadow-[0_18px_40px_rgba(16,24,22,0.12)] sm:p-8"
       onSubmit={(event) => {
         event.preventDefault();
         if (!name.trim() || !contact.trim()) {
