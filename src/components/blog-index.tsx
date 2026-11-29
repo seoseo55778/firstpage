@@ -47,7 +47,7 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group flex h-full flex-col rounded-[var(--radius)] border border-line bg-surface p-6 transition hover:-translate-y-1 hover:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-8"
+            className="group flex h-full flex-col rounded-[28px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-ink sm:p-8"
           >
             <p className="text-sm text-muted">
               {formatDate(post.date)} · {post.reading}

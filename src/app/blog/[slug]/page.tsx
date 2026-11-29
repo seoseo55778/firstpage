@@ -3,7 +3,7 @@ import { PostBody } from "@/components/post-body";
 import { TalkCta } from "@/components/talk-cta";
 import { getPost, posts, postsByDate } from "@/content/posts";
 import { getService } from "@/content/services";
-import { cases, site } from "@/content/site";
+import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
 import { pageMeta } from "@/lib/meta";
 import type { Metadata } from "next";
@@ -36,7 +36,6 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   const post = getPost(slug);
   if (!post) notFound();
   const service = getService(post.service);
-  const relatedCase = service ? cases.find((item) => item.slug === service.caseSlug) : undefined;
   const others = postsByDate().filter((item) => item.slug !== post.slug).slice(0, 2);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? site.url;
   const jsonLd = {
@@ -77,19 +76,10 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           <PostBody blocks={post.blocks} />
           {service ? (
             <p className="mt-10 max-w-3xl text-[17px] leading-relaxed text-ink">
-              Если это ваша ситуация, смотрите формат{" "}
-              <Link href={`/services/${service.slug}`} className="text-accent underline underline-offset-4">
+              Формат, о котором здесь речь:{" "}
+              <Link href={`/services/${service.slug}`} className="underline decoration-[#c5d9cc] underline-offset-4">
                 {service.menuTitle}
               </Link>
-              {relatedCase ? (
-                <>
-                  {" "}
-                  и проект{" "}
-                  <Link href={`/cases/${relatedCase.slug}`} className="text-accent underline underline-offset-4">
-                    {relatedCase.title}
-                  </Link>
-                </>
-              ) : null}
               .
             </p>
           ) : null}

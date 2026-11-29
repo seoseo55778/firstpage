@@ -76,7 +76,7 @@ export function Header() {
             <button
               type="button"
               className={cn(
-                "inline-flex items-center gap-1 text-sm transition-colors",
+                "inline-flex items-center gap-1 text-[13px] uppercase tracking-[0.14em] transition-colors",
                 servicesCurrent ? "text-ink" : "text-muted hover:text-ink",
               )}
               aria-expanded={servicesOpen}
@@ -117,16 +117,21 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm transition-colors",
+                "text-[13px] uppercase tracking-[0.14em] transition-colors",
                 isCurrent(pathname, item.href) ? "text-ink" : "text-muted hover:text-ink",
               )}
             >
               {item.label}
             </Link>
           ))}
-          <Link href="/brief" className="tg-btn inline-flex h-10 items-center rounded-full px-5 text-sm font-medium">
-            Обсудить задачу
-          </Link>
+          <a
+            href={site.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="tg-btn inline-flex h-10 items-center rounded-full px-5 text-[13px] font-medium"
+          >
+            Написать в Telegram
+          </a>
         </nav>
         <button
           type="button"
@@ -141,7 +146,7 @@ export function Header() {
         <div className="absolute inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-paper px-4 py-8 sm:top-[4.5rem] lg:hidden">
           <nav className="mx-auto flex max-w-[1200px] flex-col gap-6">
             <div>
-              <p className="text-sm text-muted">Услуги</p>
+              <p className="text-[13px] uppercase tracking-[0.14em] text-muted">Услуги</p>
               <div className="mt-3 flex flex-col gap-3">
                 {services.map((item) => (
                   <Link key={item.slug} href={`/services/${item.slug}`} className="font-display text-3xl text-ink">
@@ -158,9 +163,14 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/brief" className="tg-btn mt-2 inline-flex h-14 items-center justify-center rounded-full text-base font-medium">
-              Обсудить задачу
-            </Link>
+            <a
+              href={site.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tg-btn mt-2 inline-flex h-14 items-center justify-center rounded-full text-base font-medium"
+            >
+              Написать в Telegram
+            </a>
           </nav>
         </div>
       ) : null}
