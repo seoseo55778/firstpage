@@ -48,10 +48,10 @@ export default function ApproachPage() {
       />
       <section className="px-4 py-8 sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-4 lg:grid-cols-3">
-          {compare.map((item, index) => (
+          {compare.map((item) => (
             <article
               key={item.title}
-              className={index === 0 ? "process-card process-card--fill rounded-[28px] border p-7" : "rounded-[28px] border border-line bg-white p-7"}
+              className="rounded-[28px] border border-line bg-white p-7"
             >
               <h2 className="font-display text-2xl text-ink">{item.title}</h2>
               <ul className="mt-5 space-y-3">
@@ -81,7 +81,7 @@ export default function ApproachPage() {
       </section>
       <section className="px-4 py-8 sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-4 lg:grid-cols-2">
-          <article className="rounded-[28px] bg-accent-soft p-7 sm:p-10">
+          <article className="rounded-[28px] border border-line bg-white p-7 sm:p-10">
             <h2 className="font-display text-3xl text-ink">Что остаётся на мне</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-[#3a3a36]">
               Диагностика, семантика, структура, ТЗ, проверка внедрения, приоритеты и отчёт. На части прошлых проектов я работал внутри агентства: в кейсах описана эта зона, а не результат «отдела из десяти человек».

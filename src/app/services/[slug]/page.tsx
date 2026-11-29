@@ -143,7 +143,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               ))}
             </ul>
           </article>
-          <article className="process-card process-card--fill rounded-[28px] border p-7 sm:p-10">
+          <article className="rounded-[28px] border border-line bg-white p-7 sm:p-10">
             <h2 className="font-display text-3xl tracking-tight text-ink">Когда лучше не брать</h2>
             <ul className="mt-6 space-y-3">
               {service.notFor.map((item) => (
@@ -203,9 +203,9 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       </section>
 
       {relatedCase ? (
-        <section className="proof-band px-4 py-14 sm:px-8">
+        <section className="px-4 py-14 sm:px-8">
           <div className="mx-auto max-w-[1200px]">
-            <h2 className="max-w-3xl font-display text-3xl tracking-tight text-white sm:text-4xl">
+            <h2 className="max-w-3xl font-display text-3xl tracking-tight text-ink sm:text-4xl">
               {relatedCase.title}
             </h2>
             <p className="proof-band__label mt-4 max-w-2xl text-[15px] leading-relaxed">{relatedCase.summary}</p>
@@ -217,7 +217,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                 </p>
               ))}
             </div>
-            <Link href={`/cases/${relatedCase.slug}`} className="mt-8 inline-flex text-sm font-medium text-white underline decoration-accent-soft underline-offset-4">
+            <Link href={`/cases/${relatedCase.slug}`} className="mt-8 inline-flex text-sm font-medium text-ink underline decoration-[#e7e7e7] underline-offset-4">
               Разобрать кейс
             </Link>
           </div>

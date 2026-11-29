@@ -93,9 +93,9 @@ export default function Home() {
                   className="h-auto w-full object-cover object-[center_18%]"
                 />
               </div>
-              <div className="absolute -bottom-5 left-1/2 z-[1] w-[82%] -translate-x-1/2 rounded-2xl bg-accent-hover px-5 py-4 shadow-[0_18px_42px_rgba(0,0,0,0.28)]">
-                <p className="text-sm font-semibold text-accent-soft">Личная практика</p>
-                <p className="mt-1 text-sm text-white/75">
+              <div className="absolute -bottom-5 left-1/2 z-[1] w-[82%] -translate-x-1/2 rounded-2xl border border-line bg-white px-5 py-4 shadow-[0_18px_42px_rgba(23,23,23,0.12)]">
+                <p className="text-sm font-semibold text-accent">Личная практика</p>
+                <p className="mt-1 text-sm text-muted">
                   Порядок работ как в агентстве, разговор напрямую со мной
                 </p>
               </div>
@@ -105,23 +105,11 @@ export default function Home() {
       </section>
 
       <section className="proof-band px-4 py-10 sm:px-8 sm:py-12">
-        <div className="mx-auto grid max-w-[1200px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {proof.map((item, index) => (
-            <div
-              key={item.label}
-              className={index === 0 ? "rounded-[24px] bg-accent-soft p-5 text-ink sm:p-6" : "p-5 sm:p-6"}
-            >
-              <p
-                className={cn(
-                  "font-display text-4xl tracking-tight sm:text-5xl",
-                  index === 0 ? "text-ink" : "proof-band__value",
-                )}
-              >
-                {item.value}
-              </p>
-              <p className={cn("mt-2 text-sm leading-snug", index === 0 ? "text-ink/70" : "proof-band__label")}>
-                {item.label}
-              </p>
+        <div className="mx-auto grid max-w-[1200px] gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {proof.map((item) => (
+            <div key={item.label}>
+              <p className="proof-band__value font-display text-4xl tracking-tight sm:text-5xl">{item.value}</p>
+              <p className="proof-band__label mt-2 text-sm leading-snug">{item.label}</p>
             </div>
           ))}
         </div>
@@ -146,7 +134,6 @@ export default function Home() {
                   <article
                     className={cn(
                       "process-card relative h-full overflow-hidden rounded-[28px] border border-line bg-surface p-7 sm:p-10",
-                      i === 0 && "process-card--fill border-transparent",
                     )}
                   >
                     <span className="process-card__num absolute right-6 top-5 font-display text-6xl font-semibold leading-none text-ink">
