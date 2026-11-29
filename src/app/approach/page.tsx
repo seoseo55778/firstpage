@@ -51,7 +51,7 @@ export default function ApproachPage() {
           {compare.map((item, index) => (
             <article
               key={item.title}
-              className={index === 0 ? "process-card process-card--fill rounded-[28px] border-2 p-7" : "rounded-[28px] border-2 border-ink bg-white p-7"}
+              className={index === 0 ? "process-card process-card--fill rounded-[28px] border p-7" : "rounded-[28px] border border-line bg-white p-7"}
             >
               <h2 className="font-display text-2xl text-ink">{item.title}</h2>
               <ul className="mt-5 space-y-3">
@@ -65,12 +65,12 @@ export default function ApproachPage() {
           ))}
         </div>
       </section>
-      <section className="band-night px-4 py-16 sm:px-8">
+      <section className="px-4 py-16 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-4xl tracking-tight text-white">Как проходит проект</h2>
+          <h2 className="font-display text-4xl tracking-tight text-ink">Как проходит проект</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {workStages.map((stage, index) => (
-              <article key={stage.title} className="rounded-[28px] bg-white p-7">
+              <article key={stage.title} className="rounded-[28px] border border-line bg-white p-7">
                 <p className="font-display text-sm text-muted">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 font-display text-2xl text-ink">{stage.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">{stage.text}</p>
@@ -81,7 +81,7 @@ export default function ApproachPage() {
       </section>
       <section className="px-4 py-8 sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-4 lg:grid-cols-2">
-          <article className="rounded-[28px] border-2 border-ink bg-accent-soft p-7 sm:p-10">
+          <article className="rounded-[28px] bg-accent-soft p-7 sm:p-10">
             <h2 className="font-display text-3xl text-ink">Что остаётся на мне</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-[#3a3a36]">
               Диагностика, семантика, структура, ТЗ, проверка внедрения, приоритеты и отчёт. На части прошлых проектов я работал внутри агентства: в кейсах описана эта зона, а не результат «отдела из десяти человек».

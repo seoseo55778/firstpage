@@ -30,9 +30,9 @@ export default function BriefPage() {
       <section className="px-4 pb-20 sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,640px)_1fr]">
           <BriefForm />
-          <aside className="h-fit rounded-[28px] border-2 border-ink bg-accent-hover p-7 text-white">
-            <h2 className="font-display text-2xl text-white">Что прислать, если форма не нужна</h2>
-            <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-white/75">
+          <aside className="h-fit rounded-[28px] border border-line bg-white p-7">
+            <h2 className="font-display text-2xl text-ink">Что прислать, если форма не нужна</h2>
+            <ul className="mt-5 space-y-3 text-[15px] leading-relaxed text-[#3a3a36]">
               <li>Адрес сайта и город, если спрос локальный</li>
               <li>Что считаете заявкой: звонок, форма, заказ</li>
               <li>Есть ли разработчик, который может внести правки</li>

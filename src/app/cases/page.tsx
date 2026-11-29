@@ -25,7 +25,7 @@ export default function CasesPage() {
             <Link
               key={item.slug}
               href={`/cases/${item.slug}`}
-              className="flex h-full flex-col rounded-[28px] border-2 border-ink bg-white p-7 transition hover:-translate-y-1 hover:bg-accent-soft sm:p-8"
+              className="flex h-full flex-col rounded-[28px] border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-ink sm:p-8"
             >
               <p className="text-sm text-muted">
                 {item.number} · {item.niche}

@@ -145,25 +145,15 @@ export default function Home() {
                 <Reveal key={p.title} delay={i * 0.06}>
                   <article
                     className={cn(
-                      "process-card relative h-full overflow-hidden rounded-[28px] border-2 border-ink bg-surface p-7 sm:p-10",
-                      (i === 0 || i === 3) && "process-card--fill",
-                      i === 1 && "process-card--night",
+                      "process-card relative h-full overflow-hidden rounded-[28px] border border-line bg-surface p-7 sm:p-10",
+                      i === 0 && "process-card--fill border-transparent",
                     )}
                   >
-                    <span
-                      className={cn(
-                        "process-card__num absolute right-6 top-5 font-display text-6xl font-semibold leading-none",
-                        i === 1 ? "text-white" : "text-ink",
-                      )}
-                    >
+                    <span className="process-card__num absolute right-6 top-5 font-display text-6xl font-semibold leading-none text-ink">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className={cn("process-card__title font-display", i === 1 ? "text-white" : "text-ink")}>
-                      {p.title}
-                    </h3>
-                    <p className={cn("mt-4 max-w-md text-[15px] leading-relaxed", i === 1 ? "text-white/70" : "text-muted")}>
-                      {p.text}
-                    </p>
+                    <h3 className="process-card__title font-display text-ink">{p.title}</h3>
+                    <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{p.text}</p>
                   </article>
                 </Reveal>
               );
@@ -192,7 +182,7 @@ export default function Home() {
                 <Link
                   key={post.slug}
                   href={`/blog/${post.slug}`}
-                  className="flex h-full flex-col rounded-[28px] border-2 border-ink bg-white p-6 transition hover:-translate-y-1 hover:bg-accent-soft"
+                  className="flex h-full flex-col rounded-[28px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-ink"
                 >
                   <p className="text-sm text-muted">{formatDate(post.date)}</p>
                   <h3 className="mt-4 font-display text-2xl leading-tight text-ink">{post.title}</h3>

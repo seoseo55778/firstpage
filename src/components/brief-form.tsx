@@ -34,7 +34,7 @@ export function BriefForm() {
 
   return (
     <form
-      className="rounded-[28px] border-2 border-ink bg-white p-6 sm:p-8"
+      className="rounded-[28px] border border-line bg-white p-6 sm:p-8"
       onSubmit={(event) => {
         event.preventDefault();
         window.open(telegramHref, "_blank", "noopener,noreferrer");

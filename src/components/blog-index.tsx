@@ -23,7 +23,7 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
           onClick={() => setTag(null)}
           className={cn(
             "h-10 rounded-full border px-4 text-sm transition",
-            tag === null ? "border-ink bg-ink text-white" : "border-ink bg-white text-ink hover:bg-accent-soft",
+            tag === null ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink",
           )}
         >
           Все
@@ -35,7 +35,7 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
             onClick={() => setTag(item)}
             className={cn(
               "h-10 rounded-full border px-4 text-sm transition",
-              tag === item ? "border-ink bg-accent-soft text-ink" : "border-ink bg-white text-ink hover:bg-accent-soft",
+              tag === item ? "border-ink bg-ink text-white" : "border-line bg-white text-ink hover:border-ink",
             )}
           >
             {item}
@@ -47,7 +47,7 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group flex h-full flex-col rounded-[28px] border-2 border-ink bg-white p-6 transition hover:-translate-y-1 hover:bg-accent-soft sm:p-8"
+            className="group flex h-full flex-col rounded-[28px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-ink sm:p-8"
           >
             <p className="text-sm text-muted">
               {formatDate(post.date)} · {post.reading}

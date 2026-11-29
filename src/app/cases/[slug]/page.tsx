@@ -68,7 +68,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
             </ul>
             {item.note ? <p className="mt-8 text-[15px] leading-relaxed text-muted">{item.note}</p> : null}
           </div>
-          <aside className="h-fit rounded-[28px] border-2 border-ink bg-accent-soft p-7">
+          <aside className="h-fit rounded-[28px] border border-line bg-white p-7">
             <h2 className="font-display text-2xl text-ink">Условия</h2>
             <dl className="mt-5 space-y-4 text-sm">
               {item.engine ? (

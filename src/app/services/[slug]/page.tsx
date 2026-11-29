@@ -132,7 +132,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       <section className="px-4 py-8 sm:px-8">
         <div className="mx-auto grid max-w-[1200px] gap-4 lg:grid-cols-2">
-          <article className="rounded-[28px] border-2 border-ink bg-white p-7 sm:p-10">
+          <article className="rounded-[28px] border border-line bg-white p-7 sm:p-10">
             <h2 className="font-display text-3xl tracking-tight text-ink">Кому подходит</h2>
             <ul className="mt-6 space-y-3">
               {service.forWhom.map((item) => (
@@ -157,12 +157,12 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
         </div>
       </section>
 
-      <section className="band-night px-4 py-16 sm:px-8">
+      <section className="px-4 py-16 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
-          <h2 className="font-display text-4xl tracking-tight text-white">Что входит</h2>
+          <h2 className="font-display text-4xl tracking-tight text-ink">Что входит</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {service.includes.map((item, index) => (
-              <article key={item.title} className="rounded-[28px] bg-white p-7">
+              <article key={item.title} className="rounded-[28px] border border-line bg-white p-7">
                 <p className="font-display text-sm text-muted">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 font-display text-2xl text-ink">{item.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">{item.text}</p>
@@ -188,7 +188,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
               ))}
             </ol>
           </div>
-          <aside className="h-fit rounded-[28px] border-2 border-ink bg-accent-soft p-7 sm:p-8">
+          <aside className="h-fit rounded-[28px] border border-line bg-white p-7 sm:p-8">
             <h2 className="font-display text-2xl text-ink">Не входит в сумму</h2>
             <ul className="mt-5 space-y-3">
               {service.excludes.map((item) => (
@@ -244,7 +244,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             <h2 className="font-display text-4xl tracking-tight text-ink">Материалы по теме</h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {relatedPosts.map((post) => (
-                <Link key={post.slug} href={`/blog/${post.slug}`} className="rounded-[28px] border-2 border-ink bg-white p-6 transition hover:-translate-y-1 hover:bg-accent-soft">
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="rounded-[28px] border border-line bg-white p-6 transition hover:-translate-y-1 hover:border-ink">
                   <h3 className="font-display text-2xl text-ink">{post.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{post.description}</p>
                 </Link>
