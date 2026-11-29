@@ -124,26 +124,23 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={site.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tg-btn inline-flex h-10 items-center rounded-full px-5 text-[13px] font-medium"
-          >
-            Написать в Telegram
-          </a>
+          <Link href="/brief" className="tg-btn inline-flex h-10 items-center rounded-full px-5 text-[13px] font-medium">
+            Обсудить задачу
+          </Link>
         </nav>
         <button
           type="button"
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink lg:hidden"
           aria-label={open ? "Закрыть меню" : "Открыть меню"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
       {open ? (
-        <div className="absolute inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-paper px-4 py-8 sm:top-[4.5rem] lg:hidden">
+        <div id="mobile-nav" className="absolute inset-x-0 top-16 bottom-0 overflow-y-auto border-t border-line bg-paper px-4 py-8 sm:top-[4.5rem] lg:hidden">
           <nav className="mx-auto flex max-w-[1200px] flex-col gap-6">
             <div>
               <p className="text-[13px] uppercase tracking-[0.14em] text-muted">Услуги</p>
@@ -163,14 +160,9 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={site.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="tg-btn mt-2 inline-flex h-14 items-center justify-center rounded-full text-base font-medium"
-            >
-              Написать в Telegram
-            </a>
+            <Link href="/brief" className="tg-btn mt-2 inline-flex h-14 items-center justify-center rounded-full text-base font-medium">
+              Обсудить задачу
+            </Link>
           </nav>
         </div>
       ) : null}

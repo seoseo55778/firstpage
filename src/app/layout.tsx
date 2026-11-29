@@ -3,6 +3,7 @@ import { Geologica } from "next/font/google";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { SonicFeedbackButton } from "@/components/sonic-feedback-button";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <ScrollToTop />
+          <SonicFeedbackButton />
         </div>
       </body>
     </html>
