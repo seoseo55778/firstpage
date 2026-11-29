@@ -78,8 +78,10 @@ export function SonicFeedbackButton() {
         }}
       >
         <span className="sonic-face-crop" aria-hidden="true">
-          {/* Crop of /sonic-full.webp (694×934): square 420px from (137, 0) — ears through the upper muzzle, jacket excluded. */}
-          <img src="/sonic-full.webp" alt="" className="sonic-face-image" />
+          {/* Same crop as before, drawn 5px inside the circle so the face is about 12–14% smaller. */}
+          <span className="sonic-face-inset">
+            <img src="/sonic-full.webp" alt="" className="sonic-face-image" />
+          </span>
         </span>
       </button>
       <style>{`
@@ -92,6 +94,12 @@ export function SonicFeedbackButton() {
           border-radius: 9999px;
           background: #ffffff;
           box-shadow: 0 0 0 1.5px #1a6b45, 0 10px 24px rgba(17, 17, 17, 0.16);
+        }
+        .sonic-face-inset {
+          position: absolute;
+          inset: 5px;
+          overflow: hidden;
+          border-radius: 9999px;
         }
         .sonic-face-image {
           position: absolute;
