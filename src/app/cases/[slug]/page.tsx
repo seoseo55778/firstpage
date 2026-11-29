@@ -42,7 +42,6 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           { href: "/cases", label: "Кейсы" },
           { label: item.title },
         ]}
-        kicker={[item.niche, item.period].filter(Boolean).join(" · ")}
         title={item.title}
         lead={item.problem}
       >

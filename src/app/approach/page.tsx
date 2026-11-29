@@ -1,6 +1,6 @@
 import { PageHero } from "@/components/page-hero";
 import { TalkCta } from "@/components/talk-cta";
-import { process as workStages, site } from "@/content/site";
+import { process as workStages } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 
@@ -43,7 +43,6 @@ export default function ApproachPage() {
     <>
       <PageHero
         crumbs={[{ href: "/", label: "Главная" }, { label: "Подход" }]}
-        kicker={site.role}
         title="Один специалист и порядок работ, как в сильной команде"
         lead="Я не собираю виртуальный штат. Беру на себя SEO целиком: стратегию, семантику, технику, страницы и контроль внедрения. Дизайн, вёрстку и пакеты ссылок не выдаю за свою абонентку."
       />

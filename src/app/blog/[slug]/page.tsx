@@ -57,10 +57,12 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
           { href: "/blog", label: "Блог" },
           { label: post.title },
         ]}
-        kicker={`${formatDate(post.date)} · ${post.reading}`}
         title={post.title}
         lead={post.lead}
       >
+        <p className="mb-4 text-sm text-muted">
+          {formatDate(post.date)} · {post.reading}
+        </p>
         <div className="flex flex-wrap gap-2">
           {post.tags.map((tag) => (
             <span key={tag} className="rounded-full border border-[#c5d9cc] px-3 py-1 text-sm text-ink">

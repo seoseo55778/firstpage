@@ -15,7 +15,6 @@ export default function BriefPage() {
     <>
       <PageHero
         crumbs={[{ href: "/", label: "Главная" }, { label: "Бриф" }]}
-        kicker="Старт"
         title="Расскажите про сайт, я отвечу в Telegram"
         lead="Четыре поля, чтобы не начинать переписку с пустого «здравствуйте». Если удобнее без формы, сразу пишите в Telegram."
       >

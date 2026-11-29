@@ -75,10 +75,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
                   { label: service.menuTitle },
                 ]}
               />
-              <p className="text-[13px] uppercase tracking-[0.14em] text-muted">
-                {service.term} · от {service.price}
-              </p>
-              <h1 className="mt-3 max-w-xl font-display text-4xl leading-[0.95] tracking-tight text-ink sm:text-6xl">
+              <h1 className="max-w-xl font-display text-4xl leading-[0.95] tracking-tight text-ink sm:text-6xl">
                 {service.title}
               </h1>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{service.lead}</p>
@@ -109,7 +106,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
             { href: "/services", label: "Услуги" },
             { label: service.menuTitle },
           ]}
-          kicker={`${service.term} · от ${service.price}`}
           title={service.title}
           lead={service.lead}
         >
@@ -209,8 +205,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
       {relatedCase ? (
         <section className="proof-band px-4 py-14 sm:px-8">
           <div className="mx-auto max-w-[1200px]">
-            <p className="text-[13px] uppercase tracking-[0.14em] text-[#c5eb6a]">Близкий по задаче кейс</p>
-            <h2 className="mt-3 max-w-3xl font-display text-3xl tracking-tight text-white sm:text-4xl">
+            <h2 className="max-w-3xl font-display text-3xl tracking-tight text-white sm:text-4xl">
               {relatedCase.title}
             </h2>
             <p className="proof-band__label mt-4 max-w-2xl text-[15px] leading-relaxed">{relatedCase.summary}</p>
