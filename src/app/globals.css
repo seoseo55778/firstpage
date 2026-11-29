@@ -154,7 +154,7 @@ body {
   isolation: isolate;
   overflow: hidden;
   background: var(--card-accent);
-  border-color: var(--card-accent);
+  border-color: #e4e4e4;
   transition:
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -188,7 +188,7 @@ body {
   letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--card-on-accent);
-  opacity: 0.22;
+  opacity: 0.45;
   pointer-events: none;
   user-select: none;
   transition:

@@ -53,7 +53,7 @@ export const competencies = [
       "Анализ конкурентов, сезонности и точек роста",
       "Roadmap внедрений с приоритетами и сроками",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
   {
@@ -66,7 +66,7 @@ export const competencies = [
       "Кластеризация по интенту и типам страниц",
       "Проектирование посадочных страниц и метаданных",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
   {
@@ -79,7 +79,7 @@ export const competencies = [
       "Robots, sitemap, canonical, noindex и микроразметка JSON-LD",
       "URL, навигация, внутренняя перелинковка и мобильная адаптация",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
   {
@@ -91,7 +91,7 @@ export const competencies = [
       "Оптимизация карточек, CTA, форм, фильтров и сценариев",
       "Рекомендации по визуальной иерархии и удобству интерфейса",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
   {
@@ -104,7 +104,7 @@ export const competencies = [
       "Технические задания для разработчиков и контент-команд",
       "Проверка внедрений и корректировка результата",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
   {
@@ -117,7 +117,7 @@ export const competencies = [
       "Оценка площадок и ведение анкор-листа",
       "Контроль индексации и корректировка по динамике",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
   {
@@ -130,7 +130,7 @@ export const competencies = [
       "Регулярные мини-аудиты и контроль качества внедрений",
       "Приоритизация рекомендаций для контент- и технических команд",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
   {
@@ -143,7 +143,7 @@ export const competencies = [
       "Ежемесячные отчёты по выполненным работам",
       "Выводы, рекомендации и план работ на следующий период",
     ],
-    accent: "#ffffff",
+    accent: "#f3f3f3",
     onAccent: "#171717",
   },
 ] as const;

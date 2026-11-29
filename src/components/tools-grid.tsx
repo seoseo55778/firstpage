@@ -4,7 +4,7 @@ function ToolTag({ tool }: { tool: (typeof tools)[number] }) {
   return (
     <span
       tabIndex={0}
-      className="tool-tag inline-flex items-center rounded-full border border-line bg-white px-6 py-3.5 text-base font-semibold text-ink sm:px-8 sm:py-4 sm:text-lg"
+      className="tool-tag inline-flex items-center rounded-full bg-[#f3f3f3] px-6 py-3.5 text-base font-semibold text-ink sm:px-8 sm:py-4 sm:text-lg"
     >
       {tool.name}
     </span>
